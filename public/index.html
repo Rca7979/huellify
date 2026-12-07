@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellify - Adopción Responsable</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🐾 Huellify</a>
+            <div class="d-flex align-items-center text-white">
+                <span id="infoUsuario" class="me-3 small">Invitado (Sin sesión)</span>
+                <button id="btnLogout" class="btn btn-outline-light btn-sm d-none" onclick="cerrarSesion()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <!-- Alertas de estado -->
+        <div id="alerta" class="alert d-none" role="alert"></div>
+
+        <!-- Sección de Registro y Login (se oculta al iniciar sesión) -->
+        <div id="seccionAuth" class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-bold">📝 Registro de Usuario</div>
+                    <div class="card-body">
+                        <form id="formRegistro">
+                            <div class="mb-2">
+                                <label class="form-label small">Nombre / Nombre de Protectora</label>
+                                <input type="text" id="regNombre" class="form-control" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small">Correo electrónico</label>
+                                <input type="email" id="regEmail" class="form-control" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small">Contraseña</label>
+                                <input type="password" id="regPassword" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Rol en la plataforma</label>
+                                <select id="regRol" class="form-select">
+                                    <option value="adoptante">Adoptante (Particular)</option>
+                                    <option value="protectora">Protectora / Refugio</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Crear Cuenta</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-bold">🔑 Iniciar Sesión</div>
+                    <div class="card-body">
+                        <form id="formLogin">
+                            <div class="mb-3">
+                                <label class="form-label small">Correo electrónico</label>
+                                <input type="email" id="loginEmail" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Contraseña</label>
+                                <input type="password" id="loginPassword" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario para Crear/Editar Animal (Solo visible para Protectora/Admin) -->
+        <div id="panelProtectora" class="card shadow-sm mb-5 d-none border-success">
+            <div class="card-header bg-success text-white fw-bold">➕ Gestión de Fichas de Animales (Protectora / Admin)</div>
+            <div class="card-body">
+                <form id="formAnimal" class="row g-3">
+                    <input type="hidden" id="animalId">
+                    <div class="col-md-4">
+                        <label class="form-label small">Nombre del animal</label>
+                        <input type="text" id="aniNombre" class="form-control" placeholder="Ej: Toby" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Especie</label>
+                        <input type="text" id="aniEspecie" class="form-control" placeholder="Ej: Perro, Gato..." required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Edad</label>
+                        <input type="text" id="aniEdad" class="form-control" placeholder="Ej: 2 años" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Tamaño</label>
+                        <select id="aniTamano" class="form-select">
+                            <option value="pequeno">Pequeño</option>
+                            <option value="mediano">Mediano</option>
+                            <option value="grande">Grande</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Estado</label>
+                        <select id="aniEstado" class="form-select">
+                            <option value="disponible">Disponible</option>
+                            <option value="adoptado">Adoptado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label small">Descripción y estado de salud</label>
+                        <textarea id="aniDescripcion" class="form-control" rows="2" placeholder="Carácter, vacunas, convivencia..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Guardar Ficha</button>
+                        <button type="button" class="btn btn-secondary" onclick="limpiarFormAnimal()">Cancelar / Limpiar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Catálogo Público de Animales -->
+        <h3 class="mb-3">🐶 Catálogo de Animales en Adopción</h3>
+        <div id="listaAnimales" class="row g-4"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
